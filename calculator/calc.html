@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Calculator</title>
+    <style>
+        /* Center the calculator on the page */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Calculator container */
+        .calculator {
+            width: 300px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        /* Display screen */
+        .display {
+            background: #333;
+            color: #fff;
+            font-size: 2em;
+            padding: 20px;
+            text-align: right;
+        }
+
+        /* Button layout using grid */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            /* small gaps between buttons */
+            background: #333;
+        }
+
+        /* Basic button style */
+        button {
+            padding: 20px;
+            font-size: 1.2em;
+            border: none;
+            cursor: pointer;
+            background: #f9f9f9;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        /* Operator buttons ( + - * / ) */
+        .operator {
+            background: #f4a261;
+            color: #fff;
+        }
+
+        .operator:hover {
+            background: #e76f51;
+        }
+
+        /* Equal button spans two columns */
+        .equal {
+            grid-column: span 2;
+            background: #2a9d8f;
+            color: #fff;
+        }
+
+        .equal:hover {
+            background: #21867a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Calculator structure -->
+    <div class="calculator">
+        <!-- Screen to show input and results -->
+        <div class="display" id="display">0</div>
+
+        <!-- Calculator buttons -->
+        <div class="buttons">
+            <!-- Top row -->
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendOperator('/')">÷</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+
+            <!-- Number rows -->
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('-')">−</button>
+
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button class="equal" onclick="calculateResult()">=</button>
+
+            <!-- Bottom row -->
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="appendNumber('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        // Get reference to display screen
+        let display = document.getElementById("display");
+
+        // Holds current input expression
+        let currentInput = "";
+
+        // Append numbers to input
+        function appendNumber(number) {
+            if (currentInput === "0" && number !== ".") {
+                currentInput = number;  // Replace leading zero
+            } else {
+                currentInput += number;
+            }
+            updateDisplay();
+        }
+
+        // Append operator (+, -, *, /)
+        function appendOperator(operator) {
+            if (currentInput === "") return; // Do nothing if empty
+            const lastChar = currentInput.slice(-1);
+            // Replace last operator if user presses another operator
+            if ("+-*/".includes(lastChar)) {
+                currentInput = currentInput.slice(0, -1) + operator;
+            } else {
+                currentInput += operator;
+            }
+            updateDisplay();
+        }
+
+        // Clear all input
+        function clearDisplay() {
+            currentInput = "";
+            updateDisplay();
+        }
+
+        // Delete last character
+        function deleteLast() {
+            currentInput = currentInput.slice(0, -1);
+            updateDisplay();
+        }
+
+        // Calculate result using eval()
+        function calculateResult() {
+            try {
+                currentInput = eval(currentInput).toString();
+            } catch {
+                currentInput = "Error";
+            }
+            updateDisplay();
+        }
+
+        // Update display content
+        function updateDisplay() {
+            display.textContent = currentInput || "0";
+        }
+    </script>
+</body>
+
+</html>
